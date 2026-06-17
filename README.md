@@ -2,157 +2,104 @@
 
 ### Real-Time Blood Donation & Emergency Response Platform
 
-#### Tata 1mg Hackathon Project
-
-BloodLink is a geo-aware blood donation platform that instantly connects hospitals with nearby compatible blood donors during emergencies. Using location intelligence and automated alert broadcasting, BloodLink reduces response time and improves access to life-saving blood donations.
+BloodLink is a smart blood donation platform that connects hospitals with nearby eligible blood donors using real-time geo-location matching and emergency alert broadcasting.
 
 ---
 
 ## 🎯 Problem Statement
 
-During medical emergencies, hospitals often struggle to find compatible blood donors quickly. Traditional methods rely on manual calls, social media posts, or outdated donor databases, causing critical delays.
+Finding compatible blood donors during emergencies is often difficult and time-consuming. Hospitals rely on manual outreach, causing delays that can impact patient care.
 
-BloodLink solves this by automatically locating and notifying nearby eligible donors in real time.
-
----
-
-## 🚀 Key Features
-
-### 🗺️ Smart Donor Discovery
-
-* Geo-spatial donor search using MongoDB 2dsphere indexing
-* Radius-based donor matching
-* Real-time location filtering
-* Blood group compatibility matching
-
-### 🩸 Emergency Blood Requests
-
-* Hospitals can create emergency blood requests
-* Priority levels:
-
-  * Critical
-  * Urgent
-  * Normal
-* Automatic donor alert broadcasting
-
-### 📡 Intelligent Alert System
-
-* Critical Request → 50 km radius
-* Urgent Request → 25 km radius
-* Normal Request → 10 km radius
-
-### 🏥 Hospital Dashboard
-
-* Create blood requests
-* View donor responses
-* Track request status
-* Mark requests as fulfilled
-
-### 👤 Donor Dashboard
-
-* Manage availability status
-* View nearby requests
-* One-click donation response
-* Maintain donation profile
-
-### 🔐 Secure Authentication
-
-* JWT-based authentication
-* Separate donor and hospital accounts
-* Protected API routes
+BloodLink provides a centralized platform that instantly identifies and notifies nearby compatible donors, reducing response time and improving access to life-saving blood donations.
 
 ---
 
-## 🏗️ Technology Stack
+## 🚀 Features
 
-| Layer             | Technology                  |
-| ----------------- | --------------------------- |
-| Frontend          | React.js                    |
-| Backend           | Node.js                     |
-| API Layer         | Express.js                  |
-| Database          | MongoDB                     |
-| Authentication    | JWT                         |
-| Location Services | MongoDB Geo-Spatial Queries |
+* 🩸 Blood Donor Registration
+* 🏥 Hospital Registration & Management
+* 📍 Geo-Spatial Donor Matching
+* 🔔 Emergency Alert Broadcasting
+* 🔐 JWT Authentication
+* 📊 Request Tracking Dashboard
+* 📱 Responsive Web Interface
+* ⚡ Real-Time Donor Discovery
 
 ---
 
-## 📁 Project Structure
+## 🏗️ Tech Stack
+
+### Frontend
+
+* React.js
+* Vite
+* Axios
+* React Router
+
+### Backend
+
+* Node.js
+* Express.js
+* JWT Authentication
+
+### Database
+
+* MongoDB
+* Geo-Spatial (2dsphere) Indexing
+
+---
+
+## 📂 Project Structure
 
 ```text
 bloodlink/
 │
 ├── backend/
 │   ├── models/
-│   │   ├── Donor.js
-│   │   ├── Hospital.js
-│   │   └── Request.js
-│   │
 │   ├── routes/
-│   │   ├── auth.js
-│   │   ├── donors.js
-│   │   └── requests.js
-│   │
 │   ├── middleware/
-│   │   └── auth.js
-│   │
+│   ├── controllers/
 │   ├── server.js
-│   ├── package.json
-│   └── .env
+│   └── package.json
 │
-└── frontend/
-    ├── public/
-    │   └── index.html
-    │
-    ├── src/
-    │   ├── components/
-    │   ├── pages/
-    │   ├── services/
-    │   ├── App.js
-    │   └── api.js
-    │
-    └── package.json
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── vite.config.js
+│   └── package.json
+│
+└── README.md
 ```
 
 ---
 
-## ⚙️ Installation Guide
+## 🚀 Getting Started
 
-### Prerequisites
-
-* Node.js 16+
-* MongoDB Community Edition or Atlas
-* npm
-
----
-
-### 1️⃣ Clone Repository
-
-```bash
-git clone https://github.com/your-username/bloodlink.git
-cd bloodlink
-```
-
----
-
-### 2️⃣ Backend Setup
+### Backend
 
 ```bash
 cd backend
 npm install
+npm run dev
 ```
 
-Create `.env`
-
-```env
-PORT=5000
-MONGO_URI=mongodb://localhost:27017/bloodlink
-JWT_SECRET=your_secret_key
-```
-
-Start Backend
+### Frontend
 
 ```bash
+cd frontend
+npm install
 npm run dev
+```
+
+Frontend URL:
+
+```text
+http://localhost:5173
 ```
 
 Backend URL:
@@ -163,122 +110,48 @@ http://localhost:5000
 
 ---
 
-### 3️⃣ Frontend Setup
-
-```bash
-cd frontend
-npm install
-npm start
-```
-
-Frontend URL:
+## 🔄 Workflow
 
 ```text
-http://localhost:3000
-```
-
----
-
-## 📡 API Endpoints
-
-### Authentication
-
-```http
-POST /api/auth/register/donor
-POST /api/auth/register/hospital
-POST /api/auth/login
-```
-
-### Donors
-
-```http
-GET  /api/donors/nearby
-GET  /api/donors/compatible
-GET  /api/donors/profile
-PUT  /api/donors/profile
-GET  /api/donors/stats
-```
-
-### Blood Requests
-
-```http
-POST /api/requests
-GET  /api/requests
-GET  /api/requests/:id
-POST /api/requests/:id/respond
-PUT  /api/requests/:id/status
-GET  /api/requests/stats/overview
-```
-
----
-
-## 🧪 Sample Test Data
-
-### Hospital
-
-```json
-{
-  "name": "Apollo Hospital Chennai",
-  "latitude": 13.0827,
-  "longitude": 80.2707
-}
-```
-
-### Donor
-
-```json
-{
-  "bloodGroup": "O-",
-  "latitude": 13.0850,
-  "longitude": 80.2750
-}
-```
-
----
-
-## 🔄 System Workflow
-
-```text
-Hospital Creates Request
-           │
-           ▼
-BloodLink Finds Nearby Donors
-           │
-           ▼
-Compatibility Check
-           │
-           ▼
-Emergency Alerts Sent
-           │
-           ▼
-Donor Responds
-           │
-           ▼
+Hospital Creates Blood Request
+            │
+            ▼
+Find Nearby Compatible Donors
+            │
+            ▼
+Send Emergency Alerts
+            │
+            ▼
+Donor Accepts Request
+            │
+            ▼
 Hospital Confirms Donation
 ```
 
 ---
 
-## 📈 Future Enhancements
+## 🌟 Future Enhancements
 
 * Mobile Application
 * Push Notifications
-* AI-Based Donor Prediction
-* Reward & Gamification System
+* AI-Based Donor Recommendation
 * Multi-Language Support
-* Government Blood Bank Integration
-* Real-Time Ambulance Integration
+* Blood Bank Integration
+* Reward & Recognition System
 
 ---
 
-## 👨‍💻 Team
+## 👨‍💻 Author
 
-Tata 1mg Hackathon Team
+**Sanjith S**
 
-Project: **BloodLink – Real-Time Blood Donation Platform**
+BE Computer and Communication Engineering
+Sri Eshwar College of Engineering
+
+GitHub: https://github.com/Sanjithsece
 
 ---
 
-## ❤️ Impact
+## ❤️ Mission
 
-BloodLink aims to reduce blood shortage emergencies by connecting donors and hospitals instantly, potentially saving lives through faster and smarter blood donation coordination.
+BloodLink aims to make blood donation faster, smarter, and more accessible by connecting donors and hospitals through technology, helping save lives during critical emergencies.
